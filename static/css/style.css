@@ -1,0 +1,103 @@
+/* -------------------------
+   GLOBAL ANIMATED BACKGROUND
+-------------------------- */
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+
+    background: linear-gradient(120deg, #1f3c88, #3a7bd5, #00c6ff);
+    background-size: 300% 300%;
+
+    animation: bgAnimation 12s ease infinite;
+}
+
+/* animated gradient loop */
+@keyframes bgAnimation {
+    0%   { background-position: 0% 50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* -------------------------
+   SIDEBAR
+-------------------------- */
+
+.sidebar {
+    width: 260px;
+    min-height: 100vh;
+    background: rgba(255,255,255,0.9);
+    backdrop-filter: blur(6px);
+    border-right: 1px solid rgba(255,255,255,0.4);
+}
+
+.sidebar .nav-link {
+    color: #333;
+    font-size: 15px;
+}
+
+.sidebar .nav-link:hover {
+    background: #1f3c88;
+    color: white;
+    border-radius: 8px;
+}
+
+/* -------------------------
+   CARDS
+-------------------------- */
+
+.card {
+    border-radius: 18px;
+    border: none;
+    background: rgba(255,255,255,0.92);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+    backdrop-filter: blur(8px);
+}
+
+/* -------------------------
+   HEADINGS
+-------------------------- */
+
+h1, h2, h3 {
+    font-weight: 700;
+    color: #0a2342;
+}
+
+/* -------------------------
+   RESULT BADGES
+-------------------------- */
+
+.result-high, .badge.bg-danger {
+    background-color: #d50000 !important;
+}
+
+.result-low, .badge.bg-success {
+    background-color: #2e7d32 !important;
+}
+
+/* Buttons */
+
+.btn-primary {
+    background: #1f3c88;
+    border: none;
+}
+
+.btn-success {
+    background: #2e7d32;
+    border: none;
+}
+
+.btn-secondary {
+    background: #424242;
+    border: none;
+}
+
+/* smoother hover */
+button, .btn {
+    transition: 0.2s;
+}
+
+button:hover, .btn:hover {
+    transform: translateY(-2px);
+}

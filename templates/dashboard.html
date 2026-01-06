@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="card p-5">
+
+    <h2 class="mb-4">Model Insights Dashboard</h2>
+
+    <p>
+        This dashboard summarizes the behaviour and performance characteristics of the trained credit risk prediction model.
+    </p>
+
+    <div class="row mt-4">
+
+        <!-- CLASS BALANCE -->
+        <div class="col-md-6 mb-4">
+            <div class="card p-3 text-center">
+                <h5>Class Distribution</h5>
+                <img src="/static/class_distribution.png" class="img-fluid mt-2 rounded">
+            </div>
+        </div>
+
+        <!-- FEATURE IMPORTANCE -->
+        <div class="col-md-6 mb-4">
+            <div class="card p-3 text-center">
+                <h5>Feature Importance</h5>
+                <img src="/static/feature_importance.png" class="img-fluid mt-2 rounded">
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

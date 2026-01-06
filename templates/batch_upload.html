@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="card p-5">
+
+    <h2 class="mb-3">Batch CSV Prediction</h2>
+
+    <p>
+        Upload a CSV file containing multiple loan applicants to generate default-risk predictions in bulk.
+        The output file will include:
+    </p>
+
+    <ul>
+        <li>Predicted risk label</li>
+        <li>Default probability (%)</li>
+        <li>All original uploaded records</li>
+    </ul>
+
+    <hr>
+
+    <form action="/batch_predict" method="post" enctype="multipart/form-data">
+
+        <div class="mb-3">
+            <label class="form-label">Upload CSV File</label>
+            <input type="file" name="file" class="form-control" accept=".csv" required>
+        </div>
+
+        <button class="btn btn-success btn-lg" type="submit">
+            Generate Prediction File
+        </button>
+    </form>
+
+    <p class="mt-3 text-muted">
+        Ensure the file contains the same five financial input columns used in single prediction mode.
+    </p>
+
+</div>
+
+{% endblock %}

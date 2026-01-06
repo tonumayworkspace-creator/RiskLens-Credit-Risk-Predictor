@@ -1,0 +1,132 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="card p-5">
+
+    <h2 class="mb-4">Prediction Result</h2>
+
+    <div class="row">
+
+        <!-- RISK LABEL -->
+        <div class="col-md-6 mb-4">
+            <div class="card p-4 text-center">
+                <h5>Risk Assessment</h5>
+
+                {% if "High" in risk %}
+                    <span class="badge bg-danger fs-5 mt-2">High Default Risk</span>
+                {% else %}
+                    <span class="badge bg-success fs-5 mt-2">Low Default Risk</span>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- PROBABILITY -->
+        <div class="col-md-6 mb-4">
+            <div class="card p-4 text-center">
+                <h5>Default Probability</h5>
+                <span class="fs-3 fw-bold">{{ probability }}</span>
+            </div>
+        </div>
+
+    </div>
+
+    <hr>
+
+    <!-- GRADIENT GAUGE -->
+    <div class="card p-4 text-center">
+
+        <h5>Animated Gradient Risk Gauge</h5>
+
+        <div style="display:flex; justify-content:center;">
+
+            <div style="width:260px; height:130px; position:relative;">
+
+                <svg viewBox="0 0 100 50" width="260">
+
+                    <!-- static base arc -->
+                    <path d="M10 50 A40 40 0 0 1 90 50"
+                          fill="none"
+                          stroke="#eee"
+                          stroke-width="8"/>
+
+                    <!-- gradient definition -->
+                    <defs>
+                        <linearGradient id="gradGauge">
+                            <stop offset="0%" stop-color="#00c853">
+                                <animate attributeName="offset" values="0;1;0" dur="4s" repeatCount="indefinite"/>
+                            </stop>
+                            <stop offset="50%" stop-color="#ffeb3b">
+                                <animate attributeName="offset" values="0;1;0" dur="4s" repeatCount="indefinite"/>
+                            </stop>
+                            <stop offset="100%" stop-color="#d50000">
+                                <animate attributeName="offset" values="0;1;0" dur="4s" repeatCount="indefinite"/>
+                            </stop>
+                        </linearGradient>
+                    </defs>
+
+                    <!-- animated gradient arc -->
+                    <path id="gauge-bar"
+                          d="M10 50 A40 40 0 0 1 90 50"
+                          fill="none"
+                          stroke="url(#gradGauge)"
+                          stroke-width="8"
+                          stroke-dasharray="0 180"/>
+                </svg>
+
+                <!-- needle -->
+                <div id="needle"
+                     style="
+                        width:4px;
+                        height:60px;
+                        background:black;
+                        position:absolute;
+                        bottom:0;
+                        left:50%;
+                        transform-origin:bottom center;
+                        transform:rotate(-90deg);
+                     ">
+                </div>
+
+            </div>
+
+        </div>
+
+        <h6 id="gauge-text" class="mt-3">0%</h6>
+
+    </div>
+
+    <div class="mt-4">
+        <a href="/form" class="btn btn-primary">Predict Another Applicant</a>
+        <a href="/" class="btn btn-secondary">Return Home</a>
+    </div>
+
+</div>
+
+<script>
+    const probText = "{{ probability }}".replace('%','');
+    const probability = parseFloat(probText);
+
+    const needle = document.getElementById("needle");
+    const gaugeText = document.getElementById("gauge-text");
+    const gaugeBar = document.getElementById("gauge-bar");
+
+    let current = 0;
+    const target = probability;
+
+    const interval = setInterval(() => {
+        if (current >= target) clearInterval(interval);
+        else current += 1;
+
+        const angle = -90 + (current * 1.8);
+        needle.style.transform = `rotate(${angle}deg)`;
+
+        const dash = (current / 100) * 180;
+        gaugeBar.setAttribute("stroke-dasharray", dash + " 180");
+
+        gaugeText.textContent = current.toFixed(0) + "%";
+
+    }, 12);
+</script>
+
+{% endblock %}

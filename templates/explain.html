@@ -1,0 +1,152 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="card p-5">
+
+    <h2 class="mb-3">Prediction Explainability (XAI)</h2>
+
+    <p>
+        This page explains why the model predicted this risk outcome using feature contribution strengths.
+    </p>
+
+    <div class="row">
+
+        <div class="col-md-4 mb-3">
+            <div class="card p-4 text-center">
+                <h5>Risk Assessment</h5>
+
+                {% if "High" in risk %}
+                    <span class="badge bg-danger fs-5">High Default Risk</span>
+                {% else %}
+                    <span class="badge bg-success fs-5">Low Default Risk</span>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="card p-4 text-center">
+                <h5>Probability</h5>
+                <span class="fs-3 fw-bold">{{ probability }}</span>
+            </div>
+        </div>
+
+        <!-- Animated Gradient Gauge -->
+        <div class="col-md-4 mb-3">
+            <div class="card p-3 text-center">
+
+                <h6>Gradient Gauge</h6>
+
+                <div style="display:flex; justify-content:center;">
+                    <div style="width:240px; height:120px; position:relative;">
+
+                        <svg viewBox="0 0 100 50" width="240">
+
+                            <path d="M10 50 A40 40 0 0 1 90 50"
+                                  fill="none"
+                                  stroke="#eee"
+                                  stroke-width="8"/>
+
+                            <defs>
+                                <linearGradient id="gradGaugeExplain">
+                                    <stop offset="0%" stop-color="#00c853">
+                                        <animate attributeName="offset" values="0;1;0" dur="4s" repeatCount="indefinite"/>
+                                    </stop>
+                                    <stop offset="50%" stop-color="#ffeb3b">
+                                        <animate attributeName="offset" values="0;1;0" dur="4s" repeatCount="indefinite"/>
+                                    </stop>
+                                    <stop offset="100%" stop-color="#d50000">
+                                        <animate attributeName="offset" values="0;1;0" dur="4s" repeatCount="indefinite"/>
+                                    </stop>
+                                </linearGradient>
+                            </defs>
+
+                            <path id="gauge-bar-explain"
+                                  d="M10 50 A40 40 0 0 1 90 50"
+                                  fill="none"
+                                  stroke="url(#gradGaugeExplain)"
+                                  stroke-width="8"
+                                  stroke-dasharray="0 180"/>
+                        </svg>
+
+                        <div id="needle-explain"
+                             style="
+                                width:4px;
+                                height:60px;
+                                background:black;
+                                position:absolute;
+                                bottom:0;
+                                left:50%;
+                                transform-origin:bottom center;
+                                transform:rotate(-90deg);
+                             ">
+                        </div>
+
+                    </div>
+                </div>
+
+                <span id="gauge-text-explain" class="mt-1">0%</span>
+
+            </div>
+        </div>
+
+    </div>
+
+    <hr>
+
+    <h5>Top contributing features</h5>
+
+    <div class="row">
+
+        {% for name, score in rows %}
+        <div class="col-md-4 mb-3">
+            <div class="card p-3">
+
+                <strong>{{ name }}</strong>
+
+                {% if score > 0 %}
+                    <span class="badge bg-danger ms-2">Increases Risk</span>
+                {% else %}
+                    <span class="badge bg-success ms-2">Decreases Risk</span>
+                {% endif %}
+
+                <p class="mt-2 mb-0">
+                    Contribution score:
+                    <strong>{{ "%.4f"|format(score) }}</strong>
+                </p>
+
+            </div>
+        </div>
+        {% endfor %}
+
+    </div>
+
+</div>
+
+<script>
+    const probText = "{{ probability }}".replace('%','');
+    const probability = parseFloat(probText);
+
+    const needle = document.getElementById("needle-explain");
+    const gaugeText = document.getElementById("gauge-text-explain");
+    const gaugeBar = document.getElementById("gauge-bar-explain");
+
+    let current = 0;
+    const target = probability;
+
+    const interval = setInterval(() => {
+        if (current >= target) clearInterval(interval);
+        else current += 1;
+
+        const angle = -90 + (current * 1.8);
+        needle.style.transform = `rotate(${angle}deg)`;
+
+        const dash = (current / 100) * 180;
+        gaugeBar.setAttribute("stroke-dasharray", dash + " 180");
+
+        gaugeText.textContent = current.toFixed(0) + "%";
+
+    }, 12);
+</script>
+
+{% endblock %}
